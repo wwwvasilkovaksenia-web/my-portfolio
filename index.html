@@ -1168,18 +1168,21 @@
         });
     });
 
-    // 3. Копирование Email по клику в футере с показом уведомления
+    // 3. Копирование Email и безопасное открытие почты
     const emailLink = document.querySelector('footer a[href^="mailto:"]');
     if (emailLink) {
-        emailLink.title = 'Нажмите, чтобы написать или скопировать';
-        emailLink.addEventListener('click', () => {
+        emailLink.addEventListener('click', (e) => {
             const emailText = emailLink.getAttribute('href').replace('mailto:', '');
             navigator.clipboard?.writeText(emailText);
             const toast = document.getElementById('copy-toast');
-            toast.style.display = 'block';
-            setTimeout(() => { toast.style.display = 'none'; }, 2800);
+            if (toast) {
+                toast.textContent = `✨ Почта ${emailText} скопирована!`;
+                toast.style.display = 'block';
+                setTimeout(() => { toast.style.display = 'none'; }, 3000);
+            }
         });
     }
+
 </script>
 <script>
     const obsSlides = [

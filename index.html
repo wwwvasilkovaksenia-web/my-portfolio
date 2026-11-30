@@ -683,6 +683,7 @@
                     <li><a href="#about">Обо мне</a></li>
                     <li><a href="#process">Этапы</a></li>
                     <li><a href="#portfolio">Портфолио</a></li>
+                    <li><a href="#achievements">Достижения</a></li>
                     <li><a href="#contacts">Контакты</a></li>
                 </ul>
             </nav>
@@ -908,6 +909,169 @@
                 </div>
 
     </section>
+    <!-- ОБНОВЛЁННАЯ СЕКЦИЯ: МОИ ДОСТИЖЕНИЯ -->
+    <section id="achievements">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Обучение и рост</span>
+                <h2>Мои достижения</h2>
+                <p style="color: var(--text-muted); font-size: 1.02rem; max-width: 580px; margin: 12px auto 0;">
+                    Подтверждённые знания и пройденные образовательные программы в сфере веб-разработки
+                </p>
+            </div>
+
+            <!-- Главная неоновая карточка достижения -->
+            <div class="achievement-showcase">
+                
+                <!-- Левая часть: Сертификат в светящейся рамке с бейджем -->
+                <div class="cert-frame-wrap">
+                    <span class="cert-ribbon">🏆 Подтверждено</span>
+                    <div class="img-wrapper cert-img-box">
+                        <img id="vk-cert-img" src="cert-vk.jpg" alt="Сертификат VK Education: Базовый HTML (Василькова Ксения)" class="about-img">
+                    </div>
+                </div>
+
+                <!-- Правая часть: Детальное описание и список компетенций -->
+                <div class="cert-info">
+                    <div class="project-tags" style="margin-bottom: 14px;">
+                        <span class="tag" style="background: rgba(59, 130, 246, 0.18); color: #93c5fd; border: 1px solid rgba(59, 130, 246, 0.35);">VK Education</span>
+                        <span class="tag">2026 год</span>
+                        <span class="tag">10 ак. часов</span>
+                    </div>
+
+                    <h3 style="font-size: 1.65rem; margin-bottom: 12px; color: #fdf2f8; line-height: 1.25;">
+                        Образовательный курс <br><span class="gradient-text">«Базовый HTML»</span>
+                    </h3>
+
+                    <p style="color: var(--text-muted); font-size: 0.98rem; margin-bottom: 20px;">
+                        Успешно завершила программу подготовки от VK Education по основам фронтенд-разработки. Полученные знания напрямую применены при создании и ручной доработке данного сайта-портфолио.
+                    </p>
+
+                    <!-- Мини-список освоенных тем -->
+                    <div class="cert-skills-list">
+                        <span>✓ Семантика HTML5</span>
+                        <span>✓ Структура документа</span>
+                        <span>✓ Формы и валидация</span>
+                        <span>✓ Ссылки и медиа</span>
+                    </div>
+
+                    <!-- Нижняя панель с номером сертификата и кнопкой открытия -->
+                    <div class="cert-footer-bar">
+                        <div class="cert-id-badge">
+                            <span>📄 Рег. № <strong>626-587476</strong></span>
+                        </div>
+                        <button type="button" onclick="document.getElementById('vk-cert-img').click()" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">
+                            🔍 Открыть сертификат
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <style>
+        .achievement-showcase {
+            max-width: 960px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.045) 0%, rgba(225, 29, 72, 0.07) 100%);
+            border: 1px solid rgba(244, 114, 182, 0.32);
+            border-radius: 26px;
+            padding: 36px;
+            display: grid;
+            grid-template-columns: 1.05fr 1.15fr;
+            gap: 36px;
+            align-items: center;
+            backdrop-filter: blur(12px);
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 30px rgba(225, 29, 72, 0.14);
+            transition: transform 0.35s ease, border-color 0.35s ease;
+        }
+        .achievement-showcase:hover {
+            border-color: var(--accent-secondary);
+            transform: translateY(-4px);
+        }
+        .cert-frame-wrap {
+            position: relative;
+        }
+        .cert-ribbon {
+            position: absolute;
+            top: -12px;
+            right: 16px;
+            background: linear-gradient(135deg, #e11d48, #be185d);
+            color: #fff;
+            font-size: 0.78rem;
+            font-weight: 700;
+            padding: 5px 14px;
+            border-radius: 20px;
+            box-shadow: 0 6px 16px rgba(225, 29, 72, 0.5);
+            z-index: 6;
+            letter-spacing: 0.3px;
+        }
+        .cert-img-box {
+            height: auto !important;
+            border-radius: 18px;
+            border: 2px solid rgba(244, 114, 182, 0.5);
+            overflow: hidden;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(59, 130, 246, 0.25);
+            background: #0d1526;
+        }
+        .cert-img-box img {
+            width: 100% !important;
+            height: auto !important;
+            border-radius: 0 !important;
+            object-fit: contain !important;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .cert-frame-wrap:hover .cert-img-box img {
+            transform: scale(1.03);
+        }
+        .cert-skills-list {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+            margin-bottom: 24px;
+        }
+        .cert-skills-list span {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(244, 114, 182, 0.2);
+            color: #fbcfe8;
+            font-size: 0.85rem;
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+        .cert-footer-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
+            padding-top: 18px;
+            border-top: 1px solid rgba(244, 114, 182, 0.18);
+        }
+        .cert-id-badge {
+            padding: 8px 14px;
+            border-radius: 10px;
+            background: rgba(9, 6, 10, 0.65);
+            border: 1px solid rgba(244, 114, 182, 0.28);
+            font-size: 0.86rem;
+            color: #cbd5e1;
+        }
+        .cert-id-badge strong {
+            color: #fb7185;
+            letter-spacing: 0.5px;
+        }
+        @media (max-width: 850px) {
+            .achievement-showcase {
+                grid-template-columns: 1fr;
+                padding: 24px;
+            }
+            .cert-skills-list {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
 
     <section id="faq">
         <div class="container">
@@ -964,8 +1128,7 @@
         <div class="container">
             <div class="footer-contacts">
                 <a href="tel:+79213863314">📞 +7 (921) 386-33-14</a>
-                <a href="mailto:vasilkovaksenia1@yandex.ru">✉️ vasilkovaksenia1@yandex.ru</a>
-
+                <a href="mailto:ksenia.vasilkova@guap.ru">✉️ vasilkovaksenia1@yandex.ru</a>
             </div>
             
             <div class="social-links">
@@ -1168,21 +1331,18 @@
         });
     });
 
-    // 3. Копирование Email и безопасное открытие почты
+    // 3. Копирование Email по клику в футере с показом уведомления
     const emailLink = document.querySelector('footer a[href^="mailto:"]');
     if (emailLink) {
-        emailLink.addEventListener('click', (e) => {
+        emailLink.title = 'Нажмите, чтобы написать или скопировать';
+        emailLink.addEventListener('click', () => {
             const emailText = emailLink.getAttribute('href').replace('mailto:', '');
             navigator.clipboard?.writeText(emailText);
             const toast = document.getElementById('copy-toast');
-            if (toast) {
-                toast.textContent = `✨ Почта ${emailText} скопирована!`;
-                toast.style.display = 'block';
-                setTimeout(() => { toast.style.display = 'none'; }, 3000);
-            }
+            toast.style.display = 'block';
+            setTimeout(() => { toast.style.display = 'none'; }, 2800);
         });
     }
-
 </script>
 <script>
     const obsSlides = [

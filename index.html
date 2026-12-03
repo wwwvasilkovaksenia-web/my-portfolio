@@ -408,14 +408,31 @@
             color: var(--text-muted);
         }
 
-        /* ГАЛЕРЕЯ ПРОЕКТОВ */
+        /* КАРУСЕЛЬ ПРОЕКТОВ */
+                .portfolio-slider-wrap {
+            position: relative;
+            max-width: 960px; /* Делает весь блок и карточки заметно компактнее */
+            margin: 0 auto;
+        }
+
         .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 28px;
+            display: flex;
+            gap: 20px; /* Чуть плотнее расстояние между карточками */
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding: 10px 4px 20px;
+            scrollbar-width: none;
+        }
+
+        .gallery-grid::-webkit-scrollbar {
+            display: none;
         }
 
         .gallery-item {
+            flex: 0 0 calc((100% - 40px) / 3);
+
+            scroll-snap-align: start;
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: 20px;
@@ -424,6 +441,44 @@
             display: flex;
             flex-direction: column;
         }
+
+        .slider-controls {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .slider-btn {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-main);
+            font-size: 1.4rem;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s;
+        }
+
+        .slider-btn:hover {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-color: transparent;
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 900px) {
+            .gallery-item { flex: 0 0 calc((100% - 28px) / 2); }
+        }
+
+        @media (max-width: 650px) {
+            .gallery-item { flex: 0 0 88%; }
+        }
+
 
         .gallery-item:hover {
             transform: translateY(-8px);
@@ -494,6 +549,27 @@
 
         .project-link:hover {
             text-decoration: underline;
+        }
+        .project-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 16px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(244, 114, 182, 0.14);
+        }
+
+        .project-footer .project-link {
+            margin-top: 0;
+        }
+
+        .project-date {
+            font-size: 0.8rem;
+            color: #94a3b8;
+            font-weight: 500;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
         }
 
         /* НОВЫЙ БЛОК: FAQ */
@@ -651,14 +727,13 @@
         @media (max-width: 900px) {
             .about-wrapper { grid-template-columns: 1fr; }
             .stats-bar, .process-grid { grid-template-columns: repeat(2, 1fr); }
-            .gallery-grid { grid-template-columns: repeat(2, 1fr); }
         }
 
         @media (max-width: 650px) {
             .nav-container { flex-direction: column; height: auto; padding: 16px 0; gap: 14px; }
             nav ul { gap: 16px; font-size: 0.9rem; flex-wrap: wrap; justify-content: center; }
             #home h1 { font-size: 2.2rem; }
-            .stats-bar, .process-grid, .skills-grid, .gallery-grid { grid-template-columns: 1fr; }
+            .stats-bar, .process-grid, .skills-grid, { grid-template-columns: 1fr; }
             .contact-box { padding: 24px; }
         }
     </style>
@@ -828,26 +903,40 @@
             </div>
 
 
-            <div class="gallery-grid">
+                        <div class="portfolio-slider-wrap">
+                <div class="slider-controls">
+                    <span style="color: var(--text-muted); font-size: 0.88rem; margin-right: auto;">Листайте проекты →</span>
+                    <button type="button" class="slider-btn" onclick="scrollPortfolio(-1)" aria-label="Назад">‹</button>
+                    <button type="button" class="slider-btn" onclick="scrollPortfolio(1)" aria-label="Вперёд">›</button>
+                </div>
+                <div class="gallery-grid" id="portfolio-track">
+
+                                <!-- Карточка 1: Студия Зелёный Угол (Десктоп + Мобильная версия) -->
                 <div class="gallery-item">
-                    <div class="img-wrapper">
+                    <div class="img-wrapper" style="position: relative;">
                         <img src="rose.jpg" alt="Студия фитодизайна Зелёный Угол">
+                        <button type="button" onclick="openMobileTrio(event)" style="position: absolute; bottom: 10px; right: 10px; background: rgba(9, 6, 10, 0.85); backdrop-filter: blur(6px); border: 1px solid rgba(244, 114, 182, 0.55); color: #fbcfe8; font-size: 0.76rem; font-weight: 600; padding: 5px 11px; border-radius: 20px; cursor: pointer; z-index: 5; transition: all 0.25s; box-shadow: 0 4px 12px rgba(0,0,0,0.4);" onmouseover="this.style.background='linear-gradient(135deg, #e11d48, #be185d)'; this.style.color='#fff';" onmouseout="this.style.background='rgba(9, 6, 10, 0.85)'; this.style.color='#fbcfe8';">
+                            📱 Адаптация (3 экрана)
+                        </button>
                     </div>
                     <div class="gallery-content">
                         <div>
                             <div class="project-tags">
                                 <span class="tag">HTML/CSS</span>
                                 <span class="tag">JavaScript</span>
-                                <span class="tag">Корзина</span>
+                                <span class="tag">Mobile UI</span>
                             </div>
                             <h3>Студия «Зелёный Угол»</h3>
-                            <p>Сайт фитодизайна и комнатного озеленения с авторскими фотографиями цветов, каталогом и корзиной заказов.</p>
+                            <p>Сайт фитодизайна с авторскими фото, каталогом, интерактивной корзиной и полной мобильной адаптацией под смартфоны.</p>
                         </div>
-                        <a href="https://wwwvasilkovaksenia-web.github.io/zeleny-ugol-site/" target="_blank" class="project-link">Открыть сайт →</a>
+                        <div class="project-footer">
+                            <a href="https://wwwvasilkovaksenia-web.github.io/zeleny-ugol-site/" target="_blank" class="project-link">Открыть сайт →</a>
+                            <span class="project-date">📅 Октябрь 2026</span>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Карточка: База знаний в Obsidian со слайдером из 3 скриншотов -->
+               <!-- Карточка: База знаний в Obsidian со слайдером из 3 скриншотов -->
                 <div class="gallery-item">
                     <div class="img-wrapper" style="position: relative;">
                         <img id="obs-slide-img" src="obs1.png" alt="Obsidian: Граф связей базы знаний">
@@ -869,27 +958,31 @@
                             <h3>База знаний в Obsidian</h3>
                             <p>Персональное хранилище конспектов ГУАП: интерактивный граф связей, система тегов и кастомная CSS-тема. Листайте скриншоты кнопками на фото.</p>
                         </div>
-                        <a href="#about" class="project-link">Навыки и стек →</a>
+                                                <div class="project-footer">
+                            <a href="#about" class="project-link">Навыки и стек →</a>
+                            <span class="project-date">📅 2026 и по сей день</span>
+                        </div>
+
                     </div>
                 </div>
 
 
 
-                                      <!-- Карточка 3: 3 экрана смартфона сразу в ряд -->
+                                      <!-- Карточка 3: 3 экрана смартфона сразу в ряд
                 <div class="gallery-item">
                     <div class="img-wrapper" onclick="openMobileTrio(event)" style="position: relative; cursor: zoom-in; background: radial-gradient(circle at center, #381326 0%, #12070d 100%); display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 16px;">
                         
-                        <!-- Экран 1 -->
+                        <!-- Экран 1 
                         <div style="flex: 1; height: 100%; border: 2px solid #4c1d35; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 15px rgba(0,0,0,0.6);">
                             <img src="mob1.png" alt="Мобильная версия: Главная" style="width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none;">
                         </div>
 
-                        <!-- Экран 2 -->
+                        <!-- Экран 2
                         <div style="flex: 1; height: 100%; border: 2px solid #f472b6; border-radius: 10px; overflow: hidden; box-shadow: 0 8px 20px rgba(225,29,72,0.35);">
                             <img src="mob2.png" alt="Мобильная версия: Каталог" style="width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none;">
                         </div>
 
-                        <!-- Экран 3 -->
+                        <!-- Экран 3 
                         <div style="flex: 1; height: 100%; border: 2px solid #4c1d35; border-radius: 10px; overflow: hidden; box-shadow: 0 6px 15px rgba(0,0,0,0.6);">
                             <img src="mob3.png" alt="Мобильная версия: Корзина" style="width: 100%; height: 100%; object-fit: cover; object-position: top; pointer-events: none;">
                         </div>
@@ -904,9 +997,38 @@
                             <h3>Адаптация под смартфоны</h3>
                             <p>Проектирование мобильной сетки, резиновых карточек каталога и выпадающей корзины с тестированием в Chrome DevTools.</p>
                         </div>
-                        <a href="#process" class="project-link">Этапы разработки →</a>
+                                                <div class="project-footer">
+                            <a href="#process" class="project-link">Этапы разработки →</a>
+                            <span class="project-date">📅 Октябрь 2026</span>
+                        </div>
+
+                    </div>
+                </div> -->
+
+                <!-- НОВЫЙ ПРОЕКТ: TOKI TASTE -->
+                <div class="gallery-item">
+                    <div class="img-wrapper">
+                        <img id="toki-taste-png" src="toki-taste.png" alt="Дизайн-концепт сайта Toki Taste">
+                    </div>
+                    <div class="gallery-content">
+                        <div>
+                            <div class="project-tags">
+                                <span class="tag">Figma</span>
+                                <span class="tag">UI/UX</span>
+                                <span class="tag">Лендинг</span>
+                            </div>
+                            <h3>Концепт сайта «Toki Taste»</h3>
+                            <p>Дизайн-концепт первого экрана для раменной и доставки азиатской кухни: работа с композицией, акцентной типографикой, карточкой спецпредложения и блоком отзывов.</p>
+                        </div>
+                                                <div class="project-footer">
+                            <a href="javascript:void(0)" onclick="document.getElementById('toki-taste-png').click()" class="project-link">Смотреть макет →</a>
+                            <span class="project-date">📅 Декабрь 2026</span>
+                        </div>
+
                     </div>
                 </div>
+            </div>
+        </div>
 
     </section>
     <!-- ОБНОВЛЁННАЯ СЕКЦИЯ: МОИ ДОСТИЖЕНИЯ -->
@@ -1622,6 +1744,15 @@
             document.getElementById('mob-trio-modal').style.display = 'none';
         }
     });
+</script>
+<script>
+    function scrollPortfolio(direction) {
+        const track = document.getElementById('portfolio-track');
+        const card = track.querySelector('.gallery-item');
+        if (!card) return;
+        const step = card.offsetWidth + 28;
+        track.scrollBy({ left: direction * step, behavior: 'smooth' });
+    }
 </script>
 
 </body>

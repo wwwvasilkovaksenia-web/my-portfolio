@@ -1005,30 +1005,35 @@
                     </div>
                 </div> -->
 
-                <!-- НОВЫЙ ПРОЕКТ: TOKI TASTE -->
+                 <!-- ПРОЕКТЫ С ИНТЕНСИВА АЙТИЛОГИИ: TOKI TASTE + T.SHINE -->
                 <div class="gallery-item">
-                    <div class="img-wrapper">
-                        <img id="toki-taste-png" src="toki-taste.png" alt="Дизайн-концепт сайта Toki Taste">
+                    <div class="img-wrapper" style="position: relative;">
+                        <img id="fig-slide-img" src="toki-taste.png" alt="Дизайн-концепт Toki Taste (Интенсив Айтилогия)">
+                        
+                        <!-- Стрелки переключения макетов -->
+                        <button type="button" onclick="changeFigSlide(-1, event)" aria-label="Предыдущий макет" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(244,114,182,0.5); background: rgba(9,6,10,0.8); color: #fff; cursor: pointer; z-index: 5; display: flex; align-items: center; justify-content: center;">‹</button>
+                        <button type="button" onclick="changeFigSlide(1, event)" aria-label="Следующий макет" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(244,114,182,0.5); background: rgba(9,6,10,0.8); color: #fff; cursor: pointer; z-index: 5; display: flex; align-items: center; justify-content: center;">›</button>
+
+                        <!-- Индикатор макета -->
+                        <span id="fig-slide-badge" style="position: absolute; bottom: 10px; right: 10px; background: rgba(9,6,10,0.85); border: 1px solid rgba(244,114,182,0.4); color: #fbcfe8; font-size: 0.74rem; font-weight: 600; padding: 3px 10px; border-radius: 14px; z-index: 5;">1 / 2 • Toki Taste</span>
                     </div>
                     <div class="gallery-content">
                         <div>
                             <div class="project-tags">
                                 <span class="tag">Figma</span>
+                                <span class="tag">Айтилогия</span>
                                 <span class="tag">UI/UX</span>
-                                <span class="tag">Лендинг</span>
                             </div>
-                            <h3>Концепт сайта «Toki Taste»</h3>
-                            <p>Дизайн-концепт первого экрана для раменной и доставки азиатской кухни: работа с композицией, акцентной типографикой, карточкой спецпредложения и блоком отзывов.</p>
+                            <h3>Дизайн-концепты в Figma</h3>
+                            <p>Два макета первых экранов («Toki Taste» и «T.SHINE»), созданные в рамках интенсива от Айтилогии: работа с композицией, типографикой и акцентами. Листайте макеты стрелками.</p>
                         </div>
-                                                <div class="project-footer">
-                            <a href="javascript:void(0)" onclick="document.getElementById('toki-taste-png').click()" class="project-link">Смотреть макет →</a>
+                        <div class="project-footer">
+                            <a href="javascript:void(0)" onclick="document.getElementById('fig-slide-img').click()" class="project-link">Смотреть макет →</a>
                             <span class="project-date">📅 Декабрь 2026</span>
                         </div>
-
                     </div>
                 </div>
-            </div>
-        </div>
+
 
     </section>
     <!-- ОБНОВЛЁННАЯ СЕКЦИЯ: МОИ ДОСТИЖЕНИЯ -->
@@ -1752,6 +1757,23 @@
         if (!card) return;
         const step = card.offsetWidth + 28;
         track.scrollBy({ left: direction * step, behavior: 'smooth' });
+    }
+</script>
+<script>
+    const figSlides = [
+        { src: 'toki-taste.png', label: '1 / 2 • Toki Taste', alt: 'Дизайн-концепт сайта Toki Taste (Интенсив Айтилогия)' },
+        { src: 't-shine.jpg', label: '2 / 2 • T.SHINE', alt: 'Дизайн-концепт экрана T.SHINE (Интенсив Айтилогия)' }
+    ];
+    let figIdx = 0;
+
+    function changeFigSlide(dir, event) {
+        event.stopPropagation();
+        figIdx = (figIdx + dir + figSlides.length) % figSlides.length;
+        const img = document.getElementById('fig-slide-img');
+        const badge = document.getElementById('fig-slide-badge');
+        img.src = figSlides[figIdx].src;
+        img.alt = figSlides[figIdx].alt;
+        badge.textContent = figSlides[figIdx].label;
     }
 </script>
 

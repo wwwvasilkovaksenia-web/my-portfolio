@@ -1033,6 +1033,34 @@
                         </div>
                     </div>
                 </div>
+                <!-- ПРОЕКТ С ИНТЕНСИВА: UX-ПРОТОТИП И UI-КОНЦЕПТ -->
+                <div class="gallery-item">
+                    <div class="img-wrapper" style="position: relative;">
+                        <img id="proto-slide-img" src="proto-ux.png" style="object-position: top;" alt="UX-прототип карточки товара (Интенсив Айтилогия)">
+                        
+                        <!-- Стрелки переключения: Прототип <-> Дизайн -->
+                        <button type="button" onclick="changeProtoSlide(-1, event)" aria-label="Предыдущий этап" style="position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(244,114,182,0.5); background: rgba(9,6,10,0.8); color: #fff; cursor: pointer; z-index: 5; display: flex; align-items: center; justify-content: center;">‹</button>
+                        <button type="button" onclick="changeProtoSlide(1, event)" aria-label="Следующий этап" style="position: absolute; right: 10px; top: 50%; transform: translateY(-50%); width: 30px; height: 30px; border-radius: 50%; border: 1px solid rgba(244,114,182,0.5); background: rgba(9,6,10,0.8); color: #fff; cursor: pointer; z-index: 5; display: flex; align-items: center; justify-content: center;">›</button>
+
+                        <!-- Индикатор этапа -->
+                        <span id="proto-slide-badge" style="position: absolute; bottom: 10px; right: 10px; background: rgba(9,6,10,0.85); border: 1px solid rgba(244,114,182,0.4); color: #fbcfe8; font-size: 0.74rem; font-weight: 600; padding: 3px 10px; border-radius: 14px; z-index: 5;">1 / 2 • UX-прототип</span>
+                    </div>
+                    <div class="gallery-content">
+                        <div>
+                            <div class="project-tags">
+                                <span class="tag">UX/UI</span>
+                                <span class="tag">Прототип</span>
+                                <span class="tag">Айтилогия</span>
+                            </div>
+                            <h3>Прототипы карточек товара</h3>
+                            <p>Проектирование структуры e-commerce страницы на интенсиве от Айтилогии: от чистого UX-вайрфрейма с сеткой и блоками рекомендаций до финального UI-оформления.</p>
+                        </div>
+                        <div class="project-footer">
+                            <a href="javascript:void(0)" onclick="document.getElementById('proto-slide-img').click()" class="project-link">Открыть макет →</a>
+                            <span class="project-date">📅 Декабрь 2026</span>
+                        </div>
+                    </div>
+                </div>
 
 
     </section>
@@ -1774,6 +1802,23 @@
         img.src = figSlides[figIdx].src;
         img.alt = figSlides[figIdx].alt;
         badge.textContent = figSlides[figIdx].label;
+    }
+</script>
+<script>
+    const protoSlides = [
+        { src: 'proto-ux.png', label: '1 / 2 • UX-прототип', alt: 'UX-прототип карточки товара (вайрфрейм)' },
+        { src: 'proto-ui.png', label: '2 / 2 • UI-дизайн', alt: 'Финальный UI-дизайн карточки десерта' }
+    ];
+    let protoIdx = 0;
+
+    function changeProtoSlide(dir, event) {
+        event.stopPropagation();
+        protoIdx = (protoIdx + dir + protoSlides.length) % protoSlides.length;
+        const img = document.getElementById('proto-slide-img');
+        const badge = document.getElementById('proto-slide-badge');
+        img.src = protoSlides[protoIdx].src;
+        img.alt = protoSlides[protoIdx].alt;
+        badge.textContent = protoSlides[protoIdx].label;
     }
 </script>
 

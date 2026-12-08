@@ -1173,6 +1173,31 @@
     </section>
 
     <style>
+                .achievements-slider-wrap {
+            max-width: 960px;
+            margin: 0 auto;
+        }
+
+        .achievements-track {
+            display: flex;
+            gap: 28px;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            scroll-behavior: smooth;
+            padding: 16px 4px 20px;
+            scrollbar-width: none;
+        }
+
+        .achievements-track::-webkit-scrollbar {
+            display: none;
+        }
+
+        .achievements-track .achievement-showcase {
+            flex: 0 0 100%;
+            scroll-snap-align: start;
+            margin: 0 !important;
+        }
+
         .achievement-showcase {
             max-width: 960px;
             margin: 0 auto;
@@ -1866,6 +1891,14 @@
         img.src = protoSlides[protoIdx].src;
         img.alt = protoSlides[protoIdx].alt;
         badge.textContent = protoSlides[protoIdx].label;
+    }
+</script>
+<script>
+    function scrollAchievements(direction) {
+        const track = document.getElementById('achievements-track');
+        if (!track) return;
+        const step = track.clientWidth + 28;
+        track.scrollBy({ left: direction * step, behavior: 'smooth' });
     }
 </script>
 

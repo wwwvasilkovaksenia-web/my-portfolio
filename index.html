@@ -1887,7 +1887,7 @@
 
     let protoIdx = 0;
 
-        function changeProtoSlide(dir, event) {
+    function changeProtoSlide(dir, event) {
         event.stopPropagation();
         protoIdx = (protoIdx + dir + protoSlides.length) % protoSlides.length;
         const img = document.getElementById('proto-slide-img');
@@ -1896,14 +1896,10 @@
         img.alt = protoSlides[protoIdx].alt;
         badge.textContent = protoSlides[protoIdx].label;
 
-        if (protoIdx === 2) {
-            img.style.objectFit = 'contain';
-            img.style.background = '#140c12';
-        } else {
-            img.style.objectFit = 'cover';
-            img.style.objectPosition = 'top';
-        }
+        img.style.objectFit = 'cover';
+        img.style.objectPosition = protoIdx === 2 ? 'center 15%' : 'top';
     }
+
 
 </script>
 <script>
